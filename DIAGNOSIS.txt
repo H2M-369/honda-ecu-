@@ -1,0 +1,38 @@
+DIAGNOSIS REPORT (V3)
+=====================
+
+STATUS SAAT INI:
+----------------
+1. Driver "libusb-win32" terinstall (menggunakan Zadig).
+2. TAPI, aplikasi masih gagal mengakses perangkat ("Other error").
+   - Ini berarti library USB di sistem anda tidak kompatibel dengan driver tersebut.
+
+SOLUSI FINAL (Workaround):
+--------------------------
+Karena libusb terus bermasalah, saya telah memodifikasi aplikasi untuk mendukung **COM Port (VCP)** secara langsung. Ini adalah metode standar Windows yang jauh lebih stabil.
+
+LANGKAH PERBAIKAN:
+------------------
+Anda HARUS mengembalikan driver ke versi "USB Serial Port" (bawaan Windows/FTDI).
+
+1. Buka **Device Manager**.
+2. Cari perangkat di bawah "libusb-win32 devices".
+3. Klik Kanan -> **Uninstall device**.
+   - **PENTING**: Centang kotak **"Delete the driver software for this device"**.
+4. Klik Uninstall.
+5. Cabut kabel USB FTDI, lalu pasang kembali.
+6. Tunggu Windows menginstall driver.
+7. Pastikan sekarang muncul di bagian **"Ports (COM & LPT)"** sebagai "USB Serial Port (COMx)".
+
+JIKA TETAP MUNCUL SEBAGAI LIBUSB/UNKNOWN:
+-----------------------------------------
+1. Buka Zadig.
+2. List All Devices -> Pilih FTDI.
+3. Ubah driver target (kanan) menjadi **USB Serial (CDC)**.
+4. Klik Replace Driver.
+
+SETELAH ITU:
+------------
+1. Jalankan `dist\HondaECU_v2.exe`.
+2. Aplikasi akan mendeteksi COM Port (misal: COM5).
+3. Klik Connect. Aplikasi sekarang menggunakan mode Serial/VCP yang lebih stabil.
